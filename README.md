@@ -20,11 +20,11 @@
 | Слой | Технологии |
 |---|---|
 | Frontend | Vue 3, TypeScript, Vite, Pinia, Vue Router, Tailwind CSS |
-| Backend | Python 3.11, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic |
+| Backend | Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2 |
 | Модель | свой LLM-шлюз: GigaChat и OpenRouter, mock-режим для тестов и демо |
 | RAG | Qdrant, `intfloat/multilingual-e5-small` |
 | Анализ кода | tree-sitter |
-| Хранилище | PostgreSQL 16 |
+| Хранилище | SQLite в MVP, PostgreSQL позже |
 | Инфраструктура | Docker Compose, pytest, Ruff, mypy, ESLint, GitHub Actions |
 
 Redis не используем: на учебную нагрузку хватает кэша в памяти процесса. Подробнее в [docs/stack.md](docs/stack.md).
@@ -58,7 +58,27 @@ codeguide/
 
 ## Запуск
 
-Frontend-каркас уже создан:
+### Backend на Windows
+
+Откройте `backend\run.bat` двойным щелчком или запустите из консоли:
+
+```bat
+cd backend
+run.bat
+```
+
+Скрипт сам создаст `.venv`, поставит зависимости и поднимет API на `http://localhost:8000`. Swagger: `http://localhost:8000/docs`.
+
+Linux и macOS:
+
+```bash
+cd backend
+./run.sh
+```
+
+Для mock-режима ключи не нужны. База SQLite создаётся рядом с backend в файле `codeguide.db`. Если порт занят, добавьте `--port 8001` в команду uvicorn в конце скрипта.
+
+### Frontend
 
 ```bash
 cd frontend
@@ -66,16 +86,7 @@ npm install
 npm run dev
 ```
 
-Приложение откроется на `http://localhost:5173`.
-
-Backend и остальные сервисы появятся на следующих этапах, целевая схема:
-
-```bash
-cp .env.example .env
-docker compose up --build
-```
-
-API будет на `http://localhost:8000/docs`.
+Приложение откроется на `http://localhost:5173`. CORS для этого адреса уже настроен.
 
 ## Документация
 
@@ -83,11 +94,12 @@ API будет на `http://localhost:8000/docs`.
 - [План работ и роли](docs/plan.md)
 - [Техническое задание](docs/tz.md)
 - [Архитектура](docs/architecture.md)
+- [HTTP API](backend/API.md)
 - [Передача backend](docs/backend-handoff.md)
 - [Оценка качества](docs/evaluation.md)
 
 ## Статус
 
-Готовы структура репозитория, каркас Vue и проектная документация. Backend и модель пока не подключены.
+Backend MVP работает: FastAPI, SQLite, mock-провайдер, SSE-стриминг и все эндпоинты из [docs/backend-handoff.md](docs/backend-handoff.md). Реальный провайдер и RAG пока не подключены.
 
-Сделан визуальный макет главного экрана на mock-данных: редактор, чат, настройки и адаптивные вкладки. Подробнее: [frontend/README.md](frontend/README.md), скриншоты: в `shots/`. Задача для backend: [docs/backend-handoff.md](docs/backend-handoff.md).
+Frontend работает на mock-данных и ещё не вызывает API. Визуальный макет: [frontend/README.md](frontend/README.md), скриншоты в `shots/`.
