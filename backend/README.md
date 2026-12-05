@@ -13,7 +13,7 @@ backend/
 │   ├── llm/             # шлюз и адаптеры провайдеров
 │   ├── rag/             # клиент Qdrant и поиск
 │   ├── code_analysis/   # tree-sitter и блоки
-│   └── repositories/    # PostgreSQL, Redis
+│   └── repositories/    # PostgreSQL, кэш в памяти
 ├── migrations/          # Alembic
 ├── tests/               # тесты бэкенда
 ├── pyproject.toml
@@ -22,5 +22,5 @@ backend/
 
 Правило зависимостей: `api → services → llm / rag / code_analysis → repositories`. Обратные импорты запрещены.
 
-Контракты и эндпоинты: [../docs/05-architecture.md](../docs/05-architecture.md).
-Требования: [../docs/03-tz.md](../docs/03-tz.md).
+Контракты и эндпоинты: [../docs/architecture.md](../docs/architecture.md).
+Требования: [../docs/tz.md](../docs/tz.md).

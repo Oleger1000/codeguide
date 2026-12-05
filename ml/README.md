@@ -19,4 +19,4 @@ ml/
 - `eval/run.py` для прогона конфигураций B0–B4;
 - `eval/report.py` для сборки таблиц и графиков.
 
-Методика оценки: [../docs/06-evaluation.md](../docs/06-evaluation.md).
+Методика оценки: [../docs/evaluation.md](../docs/evaluation.md).

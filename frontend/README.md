@@ -1,23 +1,40 @@
 # Frontend
 
-Планируемая структура после первого спринта:
+Каркас создан через `create-vue`, поэтому установка и сборка уже настроены.
+
+Стек: Vue 3, TypeScript, Vite, Pinia, Vue Router, Tailwind CSS, Vitest, ESLint, Prettier.
+
+## Команды
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # проверка типов и сборка
+npm run test:unit
+npm run lint
+npm run format
+```
+
+## Структура
 
 ```
-frontend/
-├── src/
-│   ├── app/          # провайдеры, роутер
-│   ├── pages/        # главная, история, диалог
-│   ├── widgets/      # чат, редактор, панель настроек
-│   ├── entities/     # диалог, сообщение, фрагмент
-│   ├── shared/       # API-клиент, UI-кит, утилиты
-│   └── styles/
-├── public/
-├── package.json
-└── vite.config.ts
+src/
+├── assets/       # глобальные стили, Tailwind
+├── router/       # маршруты
+├── stores/       # Pinia
+├── views/        # страницы
+├── App.vue
+└── main.ts
 ```
 
-Стек: React 18, TypeScript strict, Vite, Tailwind, shadcn/ui, TanStack Query, Zustand, CodeMirror 6, Shiki.
+Дальше появятся `components/` для чата и редактора, `api/` для клиента и `types/` для моделей. Типы API генерируются из OpenAPI, руками не дублируются.
 
-Типы API генерируются из OpenAPI, руками не дублируются. Стриминг через `fetch` и `ReadableStream`, без сторонних SSE-библиотек.
+## Что дальше
 
-Макеты и сценарии: [../docs/05-architecture.md](../docs/05-architecture.md).
+- страница чата: редактор кода, панель настроек, лента сообщений;
+- подсветка кода через CodeMirror 6 и Shiki;
+- стриминг ответа через `fetch` и `ReadableStream`;
+- история диалогов и переходы по строкам;
+- адаптивная вёрстка от 360 px.
+
+Контракты API: [../docs/architecture.md](../docs/architecture.md).

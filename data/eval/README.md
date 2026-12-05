@@ -18,4 +18,4 @@
 | `split` | string | dev или test |
 | `source` | object | URL, автор, лицензия |
 
-Правила разметки и метрики: [../../docs/06-evaluation.md](../../docs/06-evaluation.md).
+Правила разметки и метрики: [../../docs/evaluation.md](../../docs/evaluation.md).
