@@ -83,8 +83,11 @@ API будет на `http://localhost:8000/docs`.
 - [План работ и роли](docs/plan.md)
 - [Техническое задание](docs/tz.md)
 - [Архитектура](docs/architecture.md)
+- [Передача backend](docs/backend-handoff.md)
 - [Оценка качества](docs/evaluation.md)
 
 ## Статус
 
 Готовы структура репозитория, каркас Vue и проектная документация. Backend и модель пока не подключены.
+
+Сделан визуальный макет главного экрана на mock-данных: редактор, чат, настройки и адаптивные вкладки. Подробнее: [frontend/README.md](frontend/README.md), скриншоты: в `shots/`. Задача для backend: [docs/backend-handoff.md](docs/backend-handoff.md).
