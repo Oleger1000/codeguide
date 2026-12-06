@@ -23,15 +23,15 @@ const emit = defineEmits<{
 const settings = useSettingsStore()
 
 const toneClasses: Record<CodeTone, string> = {
-  plain: 'text-slate-200',
-  keyword: 'text-violet-300',
-  function: 'text-sky-300',
-  string: 'text-emerald-300',
-  number: 'text-amber-300',
-  comment: 'text-slate-500 italic',
-  operator: 'text-fuchsia-300',
-  builtin: 'text-cyan-300',
-  property: 'text-blue-300',
+  plain: 'text-[#e9e3d6]',
+  keyword: 'text-[#e2a06f]',
+  function: 'text-[#a8c7a1]',
+  string: 'text-[#c2cd8c]',
+  number: 'text-[#e7c07d]',
+  comment: 'text-[#8b8477] italic',
+  operator: 'text-[#d6a3a0]',
+  builtin: 'text-[#8fbcb6]',
+  property: 'text-[#cbb9a2]',
 }
 
 const keywords = new Set([
@@ -278,9 +278,7 @@ watch(
     <header
       class="flex shrink-0 items-center gap-2 border-b border-slate-200 px-3 py-2.5 dark:border-slate-800 sm:px-4"
     >
-      <span
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
-      >
+      <span class="grid h-8 w-8 shrink-0 place-items-center text-indigo-600 dark:text-indigo-300">
         <AppIcon name="file" :size="16" />
       </span>
       <div class="min-w-0">
@@ -289,7 +287,7 @@ watch(
             filename ?? 'Новый фрагмент'
           }}</span>
           <span
-            class="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"
+            class="rounded-[3px] border border-indigo-200 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-indigo-700 dark:border-indigo-500/30 dark:text-indigo-300"
           >
             {{ selectedLanguage }}
           </span>
@@ -345,13 +343,13 @@ watch(
       {{ fileError }}
     </p>
 
-    <div class="relative min-h-0 flex-1 bg-[#0b1220]">
+    <div class="relative min-h-0 flex-1 bg-[#17140e]">
       <textarea
         v-if="editing"
         v-model="code"
         spellcheck="false"
         aria-label="Код для разбора"
-        class="code-scroll absolute inset-0 h-full w-full resize-none border-0 bg-[#0b1220] px-4 py-3 font-mono text-[12.5px] leading-6 text-slate-200 outline-none placeholder:text-slate-600"
+        class="code-scroll absolute inset-0 h-full w-full resize-none border-0 bg-[#17140e] px-4 py-3 font-mono text-[12.5px] leading-6 text-slate-200 outline-none placeholder:text-slate-500"
         placeholder="Вставьте код на Python, JavaScript, TypeScript, Java, C++ или Go…"
         @keydown="onEditorKeydown"
       />
@@ -381,8 +379,8 @@ watch(
             }"
           >
             <span
-              class="sticky left-0 z-10 w-11 shrink-0 select-none border-r border-white/5 bg-[#0b1220] pr-3 text-right text-[11px] tabular-nums"
-              :class="line.ref ? 'text-indigo-300' : 'text-slate-600'"
+              class="sticky left-0 z-10 w-11 shrink-0 select-none border-r border-white/10 bg-[#17140e] pr-3 text-right text-[11px] tabular-nums"
+              :class="line.ref ? 'text-indigo-300' : 'text-slate-500'"
             >
               {{ line.number }}
             </span>
@@ -400,7 +398,7 @@ watch(
     </div>
 
     <div
-      class="flex shrink-0 items-center gap-2 border-t border-white/5 bg-[#0b1220] px-3 py-1.5 text-[11px] text-slate-400"
+      class="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#17140e] px-3 py-1.5 text-[11px] text-slate-400"
     >
       <span>{{ selectedLanguage }}, UTF-8</span>
       <span class="ml-auto hidden items-center gap-1.5 sm:flex">
@@ -433,7 +431,7 @@ watch(
 <style scoped>
 .code-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: #3b352a transparent;
 }
 
 .code-scroll::-webkit-scrollbar {
@@ -446,12 +444,12 @@ watch(
 }
 
 .code-scroll::-webkit-scrollbar-thumb {
-  background-color: #334155;
-  border: 3px solid #0b1220;
+  background-color: #3b352a;
+  border: 3px solid #17140e;
   border-radius: 9999px;
 }
 
 .code-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #475569;
+  background-color: #5a5140;
 }
 </style>

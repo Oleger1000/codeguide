@@ -17,7 +17,8 @@ const settings = useSettingsStore()
       class="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:gap-x-4 sm:px-5 lg:flex-nowrap"
     >
       <div class="flex shrink-0 items-center gap-2">
-        <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:inline"
+        <span
+          class="hidden font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 sm:inline"
           >Язык</span
         >
         <div class="relative">
@@ -41,7 +42,8 @@ const settings = useSettingsStore()
       <span class="hidden h-6 w-px shrink-0 bg-slate-200 dark:bg-slate-800 lg:block" />
 
       <div class="flex shrink-0 items-center gap-2">
-        <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:inline"
+        <span
+          class="hidden font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 sm:inline"
           >Уровень</span
         >
         <div
@@ -70,7 +72,8 @@ const settings = useSettingsStore()
       <span class="hidden h-6 w-px shrink-0 bg-slate-200 dark:bg-slate-800 lg:block" />
 
       <div class="flex shrink-0 items-center gap-2">
-        <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:inline"
+        <span
+          class="hidden font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 sm:inline"
           >Режим</span
         >
         <div
@@ -97,10 +100,10 @@ const settings = useSettingsStore()
       </div>
 
       <div
-        class="ml-auto hidden shrink-0 items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500 lg:flex"
+        class="ml-auto hidden shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 lg:flex"
       >
         <span
-          class="h-1.5 w-1.5 rounded-full"
+          class="h-1.5 w-1.5 rounded-[1px]"
           :class="apiAvailable ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'"
         />
         {{ apiAvailable ? 'API подключён' : 'Демо-режим' }}

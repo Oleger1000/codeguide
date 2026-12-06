@@ -81,12 +81,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           class="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-200 px-3 dark:border-slate-800 sm:px-4"
         >
           <span
-            class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+            class="grid h-8 w-8 shrink-0 place-items-center text-indigo-600 dark:text-indigo-300"
           >
             <AppIcon name="history" :size="16" />
           </span>
           <div class="min-w-0">
-            <h2 class="text-[13px] font-semibold text-slate-900 dark:text-slate-100">История</h2>
+            <h2 class="font-serif text-[15px] font-semibold text-slate-900 dark:text-slate-100">
+              История
+            </h2>
             <p class="text-[11px] text-slate-400 dark:text-slate-500">Сохранённые разборы</p>
           </div>
           <button
@@ -102,7 +104,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
         <div class="min-h-0 flex-1 overflow-y-auto px-2 py-2">
           <template v-for="group in groups" :key="group.name">
-            <p class="px-2 pb-1 pt-2 text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+            <p
+              class="px-2 pb-1 pt-3 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400"
+            >
               {{ group.name }}
             </p>
             <button

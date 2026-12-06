@@ -106,6 +106,7 @@ npm run dev
 - [План работ и роли](docs/plan.md)
 - [Техническое задание](docs/tz.md)
 - [Архитектура](docs/architecture.md)
+- [Дизайн](DESIGN.md)
 - [HTTP API](backend/API.md)
 - [Передача backend](docs/backend-handoff.md)
 - [Передача frontend](docs/frontend-handoff.md)

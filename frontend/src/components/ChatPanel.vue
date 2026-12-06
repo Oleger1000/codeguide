@@ -172,9 +172,7 @@ watch(
     <header
       class="flex shrink-0 items-center gap-2 border-b border-slate-200 px-3 py-2.5 dark:border-slate-800 sm:px-4"
     >
-      <span
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"
-      >
+      <span class="grid h-8 w-8 shrink-0 place-items-center text-indigo-600 dark:text-indigo-300">
         <AppIcon name="message" :size="16" />
       </span>
       <div class="min-w-0">
@@ -237,14 +235,15 @@ watch(
         >
           <template v-if="message.role === 'assistant'">
             <div
-              class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-600 text-white"
+              class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-indigo-700 text-white"
             >
               <AppIcon name="code" :size="15" />
             </div>
 
             <div class="min-w-0 flex-1">
               <div class="mb-1.5 flex items-baseline gap-2">
-                <span class="text-[13px] font-semibold text-slate-900 dark:text-slate-100"
+                <span
+                  class="font-serif text-[14px] font-semibold text-slate-900 dark:text-slate-100"
                   >КодГид</span
                 >
                 <span class="text-[10px] text-slate-400 dark:text-slate-500">{{

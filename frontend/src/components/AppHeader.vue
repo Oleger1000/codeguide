@@ -20,16 +20,17 @@ const theme = useThemeStore()
         class="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
       >
         <span
-          class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-indigo-600 text-white shadow-sm"
+          class="grid h-9 w-9 shrink-0 place-items-center rounded-[5px] bg-indigo-700 text-white ring-1 ring-inset ring-black/10"
         >
           <AppIcon name="code" :size="19" :stroke-width="2" />
         </span>
         <span class="min-w-0">
           <span
-            class="block text-[15px] font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100"
+            class="block font-serif text-[17px] font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100"
             >КодГид</span
           >
-          <span class="hidden text-[11px] leading-tight text-slate-500 sm:block dark:text-slate-400"
+          <span
+            class="hidden font-mono text-[9px] uppercase leading-tight tracking-[0.16em] text-slate-500 sm:block dark:text-slate-400"
             >разбор кода по шагам</span
           >
         </span>
