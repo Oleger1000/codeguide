@@ -69,7 +69,7 @@ function newAnalysis() {
 
 <template>
   <div
-    class="flex h-dvh flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+    class="flex h-dvh flex-col overflow-hidden bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
   >
     <AppHeader @open-history="historyOpen = true" @new-analysis="newAnalysis" />
     <SettingsBar :api-available="chat.apiAvailable" />

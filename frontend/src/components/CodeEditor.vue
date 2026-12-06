@@ -23,15 +23,15 @@ const emit = defineEmits<{
 const settings = useSettingsStore()
 
 const toneClasses: Record<CodeTone, string> = {
-  plain: 'text-[#e9e3d6]',
-  keyword: 'text-[#e2a06f]',
-  function: 'text-[#a8c7a1]',
-  string: 'text-[#c2cd8c]',
-  number: 'text-[#e7c07d]',
-  comment: 'text-[#8b8477] italic',
-  operator: 'text-[#d6a3a0]',
-  builtin: 'text-[#8fbcb6]',
-  property: 'text-[#cbb9a2]',
+  plain: 'text-[#d6dae0]',
+  keyword: 'text-[#9db8d6]',
+  function: 'text-[#a6c6bf]',
+  string: 'text-[#b0c6a8]',
+  number: 'text-[#c9bfa8]',
+  comment: 'text-[#767f8a] italic',
+  operator: 'text-[#c3b6b6]',
+  builtin: 'text-[#9fc0c9]',
+  property: 'text-[#c3c9d1]',
 }
 
 const keywords = new Set([
@@ -278,7 +278,7 @@ watch(
     <header
       class="flex shrink-0 items-center gap-2 border-b border-slate-200 px-3 py-2.5 dark:border-slate-800 sm:px-4"
     >
-      <span class="grid h-8 w-8 shrink-0 place-items-center text-indigo-600 dark:text-indigo-300">
+      <span class="grid h-8 w-8 shrink-0 place-items-center text-slate-500 dark:text-slate-400">
         <AppIcon name="file" :size="16" />
       </span>
       <div class="min-w-0">
@@ -287,7 +287,7 @@ watch(
             filename ?? 'Новый фрагмент'
           }}</span>
           <span
-            class="rounded-[3px] border border-indigo-200 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-indigo-700 dark:border-indigo-500/30 dark:text-indigo-300"
+            class="rounded-[3px] border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300"
           >
             {{ selectedLanguage }}
           </span>
@@ -343,20 +343,20 @@ watch(
       {{ fileError }}
     </p>
 
-    <div class="relative min-h-0 flex-1 bg-[#17140e]">
+    <div class="relative min-h-0 flex-1 bg-[#15181d]">
       <textarea
         v-if="editing"
         v-model="code"
         spellcheck="false"
         aria-label="Код для разбора"
-        class="code-scroll absolute inset-0 h-full w-full resize-none border-0 bg-[#17140e] px-4 py-3 font-mono text-[12.5px] leading-6 text-slate-200 outline-none placeholder:text-slate-500"
+        class="code-scroll absolute inset-0 h-full w-full resize-none border-0 bg-[#15181d] px-4 py-3 font-mono text-[12.5px] leading-6 text-[#d6dae0] outline-none placeholder:text-[#7f8791]"
         placeholder="Вставьте код на Python, JavaScript, TypeScript, Java, C++ или Go…"
         @keydown="onEditorKeydown"
       />
 
       <div v-else-if="code.length === 0" class="grid h-full place-items-center px-6 text-center">
         <div>
-          <p class="text-[12.5px] text-slate-400">Код пока пуст.</p>
+          <p class="text-[12.5px] text-[#98a0aa]">Код пока пуст.</p>
           <button
             type="button"
             class="mt-2 text-[12px] font-medium text-indigo-300 hover:text-indigo-200"
@@ -379,8 +379,8 @@ watch(
             }"
           >
             <span
-              class="sticky left-0 z-10 w-11 shrink-0 select-none border-r border-white/10 bg-[#17140e] pr-3 text-right text-[11px] tabular-nums"
-              :class="line.ref ? 'text-indigo-300' : 'text-slate-500'"
+              class="sticky left-0 z-10 w-11 shrink-0 select-none border-r border-white/10 bg-[#15181d] pr-3 text-right text-[11px] tabular-nums"
+              :class="line.ref ? 'text-indigo-300' : 'text-[#8b939d]'"
             >
               {{ line.number }}
             </span>
@@ -398,7 +398,7 @@ watch(
     </div>
 
     <div
-      class="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#17140e] px-3 py-1.5 text-[11px] text-slate-400"
+      class="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#15181d] px-3 py-1.5 text-[11px] text-[#98a0aa]"
     >
       <span>{{ selectedLanguage }}, UTF-8</span>
       <span class="ml-auto hidden items-center gap-1.5 sm:flex">
@@ -417,7 +417,7 @@ watch(
         <button
           type="button"
           :disabled="busy || code.trim().length === 0"
-          class="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-slate-900"
+          class="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 text-[12px] font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white dark:focus-visible:ring-offset-slate-900"
           @click="explain"
         >
           <AppIcon name="arrow-right" :size="15" />
@@ -431,7 +431,7 @@ watch(
 <style scoped>
 .code-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #3b352a transparent;
+  scrollbar-color: #2b3138 transparent;
 }
 
 .code-scroll::-webkit-scrollbar {
@@ -444,12 +444,12 @@ watch(
 }
 
 .code-scroll::-webkit-scrollbar-thumb {
-  background-color: #3b352a;
-  border: 3px solid #17140e;
+  background-color: #2b3138;
+  border: 3px solid #15181d;
   border-radius: 9999px;
 }
 
 .code-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #5a5140;
+  background-color: #3d454f;
 }
 </style>

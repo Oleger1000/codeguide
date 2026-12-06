@@ -80,15 +80,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <header
           class="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-200 px-3 dark:border-slate-800 sm:px-4"
         >
-          <span
-            class="grid h-8 w-8 shrink-0 place-items-center text-indigo-600 dark:text-indigo-300"
-          >
+          <span class="grid h-8 w-8 shrink-0 place-items-center text-slate-500 dark:text-slate-400">
             <AppIcon name="history" :size="16" />
           </span>
           <div class="min-w-0">
-            <h2 class="font-serif text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-              История
-            </h2>
+            <h2 class="text-[14px] font-semibold text-slate-900 dark:text-slate-100">История</h2>
             <p class="text-[11px] text-slate-400 dark:text-slate-500">Сохранённые разборы</p>
           </div>
           <button
@@ -104,9 +100,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
         <div class="min-h-0 flex-1 overflow-y-auto px-2 py-2">
           <template v-for="group in groups" :key="group.name">
-            <p
-              class="px-2 pb-1 pt-3 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400"
-            >
+            <p class="px-2 pb-1 pt-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               {{ group.name }}
             </p>
             <button
@@ -116,7 +110,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               class="flex w-full flex-col gap-1 rounded-lg px-2.5 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-slate-900"
               :class="
                 activeId === item.id
-                  ? 'bg-indigo-50 dark:bg-indigo-500/10'
+                  ? 'bg-slate-100 dark:bg-slate-800'
                   : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
               "
               :aria-current="activeId === item.id ? 'true' : undefined"
@@ -127,7 +121,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   class="min-w-0 flex-1 truncate text-[12.5px] font-medium"
                   :class="
                     activeId === item.id
-                      ? 'text-indigo-900 dark:text-indigo-100'
+                      ? 'text-slate-900 dark:text-slate-100'
                       : 'text-slate-800 dark:text-slate-200'
                   "
                 >
@@ -137,7 +131,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   v-if="activeId === item.id"
                   name="check"
                   :size="13"
-                  class="shrink-0 text-indigo-600 dark:text-indigo-300"
+                  class="shrink-0 text-slate-500 dark:text-slate-400"
                 />
               </span>
               <span class="truncate text-[11px] text-slate-400 dark:text-slate-500">
@@ -169,7 +163,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <footer class="shrink-0 border-t border-slate-200 p-3 dark:border-slate-800">
           <button
             type="button"
-            class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 text-[12px] font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+            class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 text-[12px] font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white dark:focus-visible:ring-offset-slate-900"
             @click="emit('new')"
           >
             <AppIcon name="plus" :size="15" />

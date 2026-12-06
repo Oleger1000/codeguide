@@ -172,7 +172,7 @@ watch(
     <header
       class="flex shrink-0 items-center gap-2 border-b border-slate-200 px-3 py-2.5 dark:border-slate-800 sm:px-4"
     >
-      <span class="grid h-8 w-8 shrink-0 place-items-center text-indigo-600 dark:text-indigo-300">
+      <span class="grid h-8 w-8 shrink-0 place-items-center text-slate-500 dark:text-slate-400">
         <AppIcon name="message" :size="16" />
       </span>
       <div class="min-w-0">
@@ -235,15 +235,14 @@ watch(
         >
           <template v-if="message.role === 'assistant'">
             <div
-              class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-indigo-700 text-white"
+              class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-slate-900 text-white dark:bg-slate-700"
             >
               <AppIcon name="code" :size="15" />
             </div>
 
             <div class="min-w-0 flex-1">
               <div class="mb-1.5 flex items-baseline gap-2">
-                <span
-                  class="font-serif text-[14px] font-semibold text-slate-900 dark:text-slate-100"
+                <span class="text-[13px] font-semibold text-slate-900 dark:text-slate-100"
                   >КодГид</span
                 >
                 <span class="text-[10px] text-slate-400 dark:text-slate-500">{{
@@ -274,15 +273,19 @@ watch(
 
               <div
                 v-if="message.summary"
-                class="mt-3 rounded-lg bg-indigo-50/70 p-3 dark:bg-indigo-500/10"
+                class="mt-3 rounded-lg border border-slate-200 border-l-2 border-l-indigo-500 bg-slate-50 p-3 dark:border-slate-800 dark:border-l-indigo-400 dark:bg-slate-800/40"
               >
                 <div
-                  class="flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300"
+                  class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200"
                 >
-                  <AppIcon name="circle-check" :size="12" />
+                  <AppIcon
+                    name="circle-check"
+                    :size="12"
+                    class="text-indigo-600 dark:text-indigo-400"
+                  />
                   Коротко
                 </div>
-                <p class="mt-1 text-[12.5px] leading-5 text-indigo-950/80 dark:text-indigo-100/80">
+                <p class="mt-1 text-[12.5px] leading-5 text-slate-600 dark:text-slate-300">
                   {{ message.summary }}
                 </p>
               </div>
@@ -296,7 +299,7 @@ watch(
                 >
                   <div v-for="step in message.steps" :key="step.range" class="flex gap-2.5 p-2.5">
                     <span
-                      class="mt-0.5 inline-flex h-6 shrink-0 items-center rounded-md border border-indigo-100 bg-indigo-50 px-1.5 font-mono text-[10px] font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300"
+                      class="mt-0.5 inline-flex h-6 shrink-0 items-center rounded-md border border-slate-200 bg-slate-50 px-1.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                     >
                       {{ step.range }}
                     </span>
@@ -482,7 +485,7 @@ watch(
                 <span class="text-[13px] font-semibold text-slate-900 dark:text-slate-100">Вы</span>
               </div>
               <div
-                class="whitespace-pre-wrap rounded-xl rounded-tr-md bg-indigo-600 px-3.5 py-2.5 text-[13px] leading-6 text-white"
+                class="whitespace-pre-wrap rounded-xl rounded-tr-md bg-slate-900 px-3.5 py-2.5 text-[13px] leading-6 text-white dark:bg-slate-700"
               >
                 {{ message.content }}
               </div>
@@ -545,7 +548,7 @@ watch(
               type="button"
               aria-label="Отправить сообщение"
               :disabled="!canSend"
-              class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-600 text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:focus-visible:ring-offset-slate-900"
+              class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-900 text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white dark:focus-visible:ring-offset-slate-900"
               @click="submit"
             >
               <AppIcon name="send" :size="15" />
