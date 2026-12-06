@@ -216,3 +216,7 @@ export const codeLines: CodeLine[] = [
     ],
   },
 ]
+
+export const sampleCode = codeLines
+  .map((line) => line.tokens.map((token) => token.text).join(''))
+  .join('\n')

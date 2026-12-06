@@ -36,7 +36,7 @@ codeguide/
 ├── docs/              # стек, план, ТЗ, архитектура, оценка
 ├── ml/                # промпты, RAG, метрики
 ├── backend/           # FastAPI, шлюз LLM, БД
-├── frontend/          # готовый каркас Vue 3
+├── frontend/          # интерфейс Vue 3, чат и история
 ├── tests/             # unit, integration, e2e
 ├── data/              # корпус RAG, датасет оценки, примеры
 └── README.md
@@ -58,16 +58,30 @@ codeguide/
 
 ## Запуск
 
-### Backend на Windows
+Один скрипт поднимает API и фронтенд. При первом запуске он сам создаёт окружение и ставит зависимости.
 
-Откройте `backend\run.bat` двойным щелчком или запустите из консоли:
+Windows:
+
+```bat
+start.bat
+```
+
+Linux и macOS:
+
+```bash
+./start.sh
+```
+
+Откроются API на `http://localhost:8000` (Swagger: `http://localhost:8000/docs`) и интерфейс на `http://localhost:5173`. Для mock-режима ключи не нужны, база SQLite создаётся автоматически в `backend/codeguide.db`.
+
+### По отдельности
+
+Backend на Windows:
 
 ```bat
 cd backend
 run.bat
 ```
-
-Скрипт сам создаст `.venv`, поставит зависимости и поднимет API на `http://localhost:8000`. Swagger: `http://localhost:8000/docs`.
 
 Linux и macOS:
 
@@ -76,9 +90,7 @@ cd backend
 ./run.sh
 ```
 
-Для mock-режима ключи не нужны. База SQLite создаётся рядом с backend в файле `codeguide.db`. Если порт занят, добавьте `--port 8001` в команду uvicorn в конце скрипта.
-
-### Frontend
+Frontend:
 
 ```bash
 cd frontend
@@ -86,7 +98,7 @@ npm install
 npm run dev
 ```
 
-Приложение откроется на `http://localhost:5173`. CORS для этого адреса уже настроен.
+Если порт backend занят, добавьте `--port 8001` в команду uvicorn в конце скрипта и укажите адрес фронтенду: `VITE_API_BASE_URL=http://localhost:8001/api/v1 npm run dev`.
 
 ## Документация
 
@@ -96,10 +108,11 @@ npm run dev
 - [Архитектура](docs/architecture.md)
 - [HTTP API](backend/API.md)
 - [Передача backend](docs/backend-handoff.md)
+- [Передача frontend](docs/frontend-handoff.md)
 - [Оценка качества](docs/evaluation.md)
 
 ## Статус
 
 Backend MVP работает: FastAPI, SQLite, mock-провайдер, SSE-стриминг и все эндпоинты из [docs/backend-handoff.md](docs/backend-handoff.md). Реальный провайдер и RAG пока не подключены.
 
-Frontend работает на mock-данных и ещё не вызывает API. Визуальный макет: [frontend/README.md](frontend/README.md), скриншоты в `shots/`.
+Frontend подключён к API: разбор кода, SSE-стриминг, история диалогов, оценки, проверочные вопросы, глоссарий, экспорт и тёмная тема. Если реальных диалогов ещё нет, показывается демо-разбор с пометкой «демо». Подробности: [frontend/README.md](frontend/README.md), скриншоты и лист согласования — в `shots/`.

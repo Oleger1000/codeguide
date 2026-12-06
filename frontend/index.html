@@ -5,6 +5,22 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>КодГид</title>
+    <script>
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('codeguide-theme')
+          const dark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) {
+            document.documentElement.classList.add('dark')
+            document.documentElement.style.colorScheme = 'dark'
+          }
+        } catch {
+          // localStorage может быть недоступен в приватном режиме.
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

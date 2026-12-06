@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>КодГид: визуальный макет v2</title>
+    <title>КодГид: визуальный макет v3</title>
     <style>
       :root {
         color-scheme: light;
@@ -34,7 +34,8 @@
         letter-spacing: -0.02em;
       }
       .lead {
-        margin: 0 0 28px;
+        margin: 0 0 24px;
+        max-width: 900px;
         color: #475569;
         font-size: 14px;
         line-height: 1.6;
@@ -45,16 +46,45 @@
         background: #e2e8f0;
         font-size: 12px;
       }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 28px;
+        padding: 0;
+        list-style: none;
+      }
+      .facts li {
+        padding: 5px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        background: #fff;
+        color: #334155;
+        font-size: 12px;
+      }
       section {
         margin-top: 32px;
       }
       h2 {
         margin: 0 0 12px;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: -0.01em;
+        color: #0f172a;
+      }
+      .section-note {
+        margin: -6px 0 14px;
         color: #64748b;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .shot-grid.single {
+        grid-template-columns: minmax(0, 1fr);
       }
       figure {
         margin: 0;
@@ -63,9 +93,6 @@
         border-radius: 14px;
         background: #fff;
         box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
-      }
-      figure + figure {
-        margin-top: 18px;
       }
       img {
         display: block;
@@ -91,16 +118,7 @@
       figcaption a:hover {
         text-decoration: underline;
       }
-      .mobile-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-      }
-      .mobile-grid figure + figure {
-        margin-top: 0;
-      }
       .mobile-grid img {
-        width: 100%;
         max-width: 390px;
         margin: 0 auto;
       }
@@ -114,8 +132,8 @@
         font-size: 12px;
         line-height: 1.6;
       }
-      @media (max-width: 700px) {
-        .mobile-grid {
+      @media (max-width: 760px) {
+        .shot-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -123,63 +141,131 @@
   </head>
   <body>
     <div class="wrap">
-      <h1>КодГид: визуальный макет v2</h1>
+      <h1>КодГид: визуальный макет v3</h1>
       <p class="lead">
-        Главный экран строго по ТЗ: редактор слева, чат справа, панель настроек, кнопки
-        «Объяснить», «Проще», «Проверить меня», «Экспорт». Данные пока mock, backend не
-        подключён. На узких экранах редактор и чат переключаются вкладками.
+        Главный экран по ТЗ: редактор слева, чат справа, настройки языка, уровня и режима.
+        В v3 добавлены тёмная тема, история разборов и подключение к FastAPI. Ответы приходят
+        потоком через SSE, работают оценки, проверочные вопросы, глоссарий и экспорт.
+        На узких экранах редактор и чат переключаются вкладками.
       </p>
 
+      <ul class="facts">
+        <li>Vue 3 + TypeScript + Vite</li>
+        <li>Pinia + Tailwind CSS</li>
+        <li>FastAPI + SQLite</li>
+        <li>Светлая и тёмная темы</li>
+        <li>История диалогов</li>
+        <li>SSE-стриминг</li>
+      </ul>
+
       <div class="note">
-        Это статичный макет для согласования визуала. После первого эндпоинта backend
-        подключим API, SSE-стриминг, историю и реальные состояния загрузки/ошибки.
-        Версия v2 прошла проверку по чеклисту deslop-ui: без градиентных аватаров,
-        иконок sparkles, лишних капс-лейблов и декоративных индикаторов.
+        Скриншоты сняты с рабочего frontend при запущенном backend. Для нового посетителя
+        история показывает демонстрационные примеры с пометкой «демо»; после первого разбора
+        на сервере сохраняется реальный диалог и появляется в списке. Тема запоминается
+        в <code>localStorage</code>.
       </div>
 
       <section>
         <h2>Desktop, 1440 px</h2>
-        <figure>
-          <a href="final-desktop-top.png"><img src="final-desktop-top.png" alt="Главный экран, 1440 px" /></a>
-          <figcaption>
-            <span>Основной вид: разбор кода и диалог</span>
-            <a href="final-desktop-top.png">открыть оригинал</a>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="final-desktop-chat.png"><img src="final-desktop-chat.png" alt="Чат, прокрученный к вопросу" /></a>
-          <figcaption>
-            <span>Прокрутка диалога: уточняющий вопрос и ответ</span>
-            <a href="final-desktop-chat.png">открыть оригинал</a>
-          </figcaption>
-        </figure>
+        <p class="section-note">Светлая и тёмная темы. Одна компоновка, разные палитры.</p>
+        <div class="shot-grid">
+          <figure>
+            <a href="final-desktop-light.png"
+              ><img src="final-desktop-light.png" alt="Главный экран в светлой теме"
+            /></a>
+            <figcaption>
+              <span>Светлая тема</span>
+              <a href="final-desktop-light.png">открыть оригинал</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="final-desktop-dark.png"
+              ><img src="final-desktop-dark.png" alt="Главный экран в тёмной теме"
+            /></a>
+            <figcaption>
+              <span>Тёмная тема</span>
+              <a href="final-desktop-dark.png">открыть оригинал</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Диалог</h2>
+        <p class="section-note">
+          Прокрутка к уточняющему вопросу: связанные строки, ответ и источники остаются
+          на месте.
+        </p>
+        <div class="shot-grid single">
+          <figure>
+            <a href="final-desktop-chat.png"
+              ><img src="final-desktop-chat.png" alt="Прокрученный диалог с вопросом"
+            /></a>
+            <figcaption>
+              <span>Вопрос по коду и ответ с подсветкой строки 14</span>
+              <a href="final-desktop-chat.png">открыть оригинал</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>История</h2>
+        <p class="section-note">
+          Панель слева: группы «Сегодня», «Вчера», «Ранее», активный разбор и переход
+          к новому. Демо-элементы помечены, реальные диалоги приходят из API.
+        </p>
+        <div class="shot-grid single">
+          <figure>
+            <a href="final-history-dark.png"
+              ><img src="final-history-dark.png" alt="Панель истории в тёмной теме"
+            /></a>
+            <figcaption>
+              <span>История разборов, тёмная тема</span>
+              <a href="final-history-dark.png">открыть оригинал</a>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>
         <h2>Desktop, 1280 × 720</h2>
-        <figure>
-          <a href="final-desktop-1280x720.png"><img src="final-desktop-1280x720.png" alt="Главный экран, 1280 на 720" /></a>
-          <figcaption>
-            <span>Минимальное разрешение из ТЗ — контент скроллится внутри панелей</span>
-            <a href="final-desktop-1280x720.png">открыть оригинал</a>
-          </figcaption>
-        </figure>
+        <p class="section-note">
+          Минимальное разрешение из ТЗ: панели скроллятся внутри, шапка и настройки
+          остаются на месте.
+        </p>
+        <div class="shot-grid single">
+          <figure>
+            <a href="final-desktop-1280x720.png"
+              ><img src="final-desktop-1280x720.png" alt="Главный экран 1280 на 720"
+            /></a>
+            <figcaption>
+              <span>Светлая тема, 1280 × 720</span>
+              <a href="final-desktop-1280x720.png">открыть оригинал</a>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>
         <h2>Mobile, 390 px</h2>
-        <div class="mobile-grid">
+        <p class="section-note">Вкладки «Код» и «Чат», настройки и композер помещаются по ширине.</p>
+        <div class="shot-grid mobile-grid">
           <figure>
-            <a href="final-mobile-code.png"><img src="final-mobile-code.png" alt="Мобильный экран, вкладка Код" /></a>
+            <a href="final-mobile-code.png"
+              ><img src="final-mobile-code.png" alt="Мобильный экран, вкладка Код"
+            /></a>
             <figcaption>
-              <span>Вкладка «Код»</span>
+              <span>Вкладка «Код», светлая тема</span>
               <a href="final-mobile-code.png">оригинал</a>
             </figcaption>
           </figure>
           <figure>
-            <a href="final-mobile-chat.png"><img src="final-mobile-chat.png" alt="Мобильный экран, вкладка Чат" /></a>
+            <a href="final-mobile-chat.png"
+              ><img src="final-mobile-chat.png" alt="Мобильный экран, вкладка Чат"
+            /></a>
             <figcaption>
-              <span>Вкладка «Чат»</span>
+              <span>Вкладка «Чат», тёмная тема</span>
               <a href="final-mobile-chat.png">оригинал</a>
             </figcaption>
           </figure>
