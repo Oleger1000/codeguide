@@ -125,6 +125,7 @@ function newAnalysis() {
           :sending="chat.sending"
           :is-demo="chat.isDemo"
           :error="chat.error"
+          :dialogue-id="chat.activeId"
           @send="send"
           @rate="chat.rate"
           @quiz="requestQuiz"

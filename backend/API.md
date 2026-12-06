@@ -5,6 +5,8 @@ Swagger с интерактивными формами: `http://localhost:8000/d
 
 Сервер ставит анонимный `client_token` в cookie. Передавайте cookie между запросами, иначе диалоги не найдутся. В браузере это происходит само, в curl нужны `-c cookie.txt -b cookie.txt`.
 
+Данные лежат в SQLite (`backend/codeguide.db` по умолчанию). Фрагменты, диалоги, сообщения, оценки, квизы и журнал вызовов сохраняются после перезапуска сервера. Файл создаётся автоматически при старте.
+
 Ошибки возвращаются в одном формате:
 
 ```json
@@ -35,6 +37,7 @@ curl http://localhost:8000/api/v1/health
 {
   "status": "ok",
   "version": "0.1.0",
+  "database": { "engine": "sqlite", "status": "up" },
   "providers": [{ "name": "mock", "status": "up" }]
 }
 ```
@@ -219,6 +222,49 @@ curl -b cookie.txt http://localhost:8000/api/v1/dialogues/c8d25c5b-e9bd-42fa-871
   "updated_at": "2026-12-05T19:53:54.934144Z"
 }
 ```
+
+---
+
+## GET /dialogues/{dialogue_id}/export
+
+Диалог в формате Markdown: заголовок, настройки, код, сообщения, проверочные вопросы и источники. Ответ приходит с `Content-Type: text/markdown` и заголовком `Content-Disposition: attachment`.
+
+```bash
+curl -b cookie.txt -OJ \
+  http://localhost:8000/api/v1/dialogues/c8d25c5b-e9bd-42fa-8714-51f64e4de907/export
+```
+
+````markdown
+# Разбор grades.py
+
+- Уровень: студент
+- Режим: по блокам
+- Создан: 2026-12-05T19:53:54.794418Z
+- Обновлён: 2026-12-05T19:53:54.934144Z
+
+## Код
+
+```python
+def average(values):
+    return sum(values) / len(values)
+```
+
+## Диалог
+
+**Вы:**
+
+Объясни этот код.
+
+**КодГид:**
+
+Разберу по шагам…
+
+Строки: 1–2
+
+## Источники
+
+- [Python 3: встроенные функции](https://docs.python.org/3/library/functions.html)
+````
 
 ---
 

@@ -127,6 +127,25 @@ export function getDialogue(id: string) {
   return request<DialogueDetail>(`/dialogues/${id}`)
 }
 
+export async function fetchDialogueMarkdown(id: string): Promise<string> {
+  const response = await fetch(`${API_BASE}/dialogues/${id}/export`, {
+    credentials: 'include',
+  })
+  if (!response.ok) {
+    let message = 'Не удалось экспортировать диалог.'
+    let code = `HTTP_${response.status}`
+    try {
+      const payload = (await response.json()) as { code?: string; message?: string }
+      message = payload.message ?? message
+      code = payload.code ?? code
+    } catch {
+      // Ответ без JSON: оставляем текст по умолчанию.
+    }
+    throw new ApiError(message, code)
+  }
+  return await response.text()
+}
+
 export function sendFeedback(messageId: string, rating: 1 | -1) {
   return request<void>(`/messages/${messageId}/feedback`, {
     method: 'POST',

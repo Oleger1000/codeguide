@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from .code_utils import count_lines, detect_language, parse_blocks
 from .config import settings
-from .database import SessionLocal, get_db
+from .database import SessionLocal, database_status, get_db
 from .errors import api_error
 from .mock import build_answer, build_quiz
 from .models import Dialogue, LlmRequest, Message, Snippet, utcnow
@@ -82,6 +82,86 @@ def message_out(message: Message) -> dict:
     }
 
 
+LEVEL_LABELS = {"school": "школьник", "student": "студент", "beginner": "начинающий"}
+MODE_LABELS = {"lines": "по строкам", "blocks": "по блокам", "analogy": "через аналогию"}
+
+
+def code_fence(text: str) -> str:
+    # Длина ``` подбирается так, чтобы ограждение не совпало с обратными кавычками в коде.
+    longest = 2
+    run = 0
+    for char in text:
+        run = run + 1 if char == "`" else 0
+        longest = max(longest, run)
+    return "`" * (longest + 1)
+
+
+def render_markdown(dialogue: Dialogue, snippet: Snippet | None, messages: list[Message]) -> str:
+    parts = [f"# {dialogue.title}", ""]
+    parts.append(f"- Уровень: {LEVEL_LABELS.get(dialogue.level, dialogue.level)}")
+    parts.append(f"- Режим: {MODE_LABELS.get(dialogue.mode, dialogue.mode)}")
+    parts.append(f"- Создан: {iso(dialogue.created_at)}")
+    parts.append(f"- Обновлён: {iso(dialogue.updated_at)}")
+    parts.append("")
+
+    if snippet is not None:
+        fence = code_fence(snippet.content)
+        parts.append("## Код")
+        parts.append("")
+        parts.append(f"{fence}{snippet.language}")
+        parts.append(snippet.content.rstrip("\n"))
+        parts.append(fence)
+        parts.append("")
+
+    parts.append("## Диалог")
+    parts.append("")
+    for message in messages:
+        parts.append(f"**{'Вы' if message.role == 'user' else 'КодГид'}:**")
+        parts.append("")
+        parts.append(message.content.strip())
+        if message.line_refs:
+            refs = ", ".join(
+                str(ref["start"]) if ref["start"] == ref["end"] else f"{ref['start']}–{ref['end']}"
+                for ref in message.line_refs
+            )
+            parts.append("")
+            parts.append(f"Строки: {refs}")
+        if message.rating is not None:
+            parts.append("")
+            parts.append("Оценка: полезно" if message.rating > 0 else "Оценка: бесполезно")
+        parts.append("")
+
+    quiz = dialogue.quiz or []
+    if quiz:
+        parts.append("## Проверочные вопросы")
+        parts.append("")
+        for index, item in enumerate(quiz, start=1):
+            parts.append(f"{index}. {item['question']}")
+            for option_index, option in enumerate(item["options"]):
+                mark = "x" if option_index == item["answer_index"] else " "
+                parts.append(f"   - [{mark}] {option}")
+            if item.get("explanation"):
+                parts.append(f"   - Пояснение: {item['explanation']}")
+            parts.append("")
+
+    sources = []
+    seen_urls = set()
+    for message in messages:
+        for source in message.sources or []:
+            url = source.get("url")
+            if url and url not in seen_urls:
+                seen_urls.add(url)
+                sources.append(source)
+    if sources:
+        parts.append("## Источники")
+        parts.append("")
+        for source in sources:
+            parts.append(f"- [{source.get('title', source['url'])}]({source['url']})")
+        parts.append("")
+
+    return "\n".join(parts).rstrip() + "\n"
+
+
 def own_dialogue(db: Session, dialogue_id: str, token: str) -> Dialogue:
     dialogue = db.get(Dialogue, dialogue_id)
     if dialogue is None or dialogue.client_token != token:
@@ -91,9 +171,11 @@ def own_dialogue(db: Session, dialogue_id: str, token: str) -> Dialogue:
 
 @router.get("/health")
 def health() -> dict:
+    db_status = database_status()
     return {
-        "status": "ok",
+        "status": "ok" if db_status == "up" else "degraded",
         "version": "0.1.0",
+        "database": {"engine": "sqlite", "status": db_status},
         "providers": [{"name": "mock", "status": "up"}],
     }
 
@@ -335,6 +417,27 @@ def get_dialogue(dialogue_id: str, request: Request, db: Session = Depends(get_d
         "created_at": iso(dialogue.created_at),
         "updated_at": iso(dialogue.updated_at),
     }
+
+
+@router.get("/dialogues/{dialogue_id}/export")
+def export_dialogue(dialogue_id: str, request: Request, db: Session = Depends(get_db)) -> Response:
+    dialogue = own_dialogue(db, dialogue_id, request.state.client_token)
+    snippet = db.get(Snippet, dialogue.snippet_id)
+    messages = (
+        db.query(Message)
+        .filter(Message.dialogue_id == dialogue_id)
+        .order_by(Message.created_at, Message.id)
+        .all()
+    )
+    filename = f"codeguide-{dialogue_id[:8]}.md"
+    return Response(
+        content=render_markdown(dialogue, snippet, messages),
+        media_type="text/markdown",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "X-Filename": filename,
+        },
+    )
 
 
 @router.post("/messages/{message_id}/feedback", status_code=204)

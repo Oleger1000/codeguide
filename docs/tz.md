@@ -58,7 +58,7 @@
 
 Клиент: Chrome 110+, Firefox 115+, Safari 16+, разрешение от 1280×720, мобильная версия от 360 px.
 
-ПО: Linux или Docker, Python 3.11+, Node.js 20+, PostgreSQL 16, Qdrant 1.9+.
+ПО: Linux или Docker, Python 3.11+, Node.js 20+, SQLite, Qdrant 1.9+.
 
 Производительность:
 

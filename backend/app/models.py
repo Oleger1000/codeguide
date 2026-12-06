@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, ForeignKey, Integer, JSON, String, Text
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -12,6 +12,7 @@ def utcnow() -> datetime:
 
 class Snippet(Base):
     __tablename__ = "snippets"
+    __table_args__ = (Index("ix_snippets_expires_at", "expires_at"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     language: Mapped[str] = mapped_column(String(20))
@@ -24,6 +25,7 @@ class Snippet(Base):
 
 class Dialogue(Base):
     __tablename__ = "dialogues"
+    __table_args__ = (Index("ix_dialogues_client_updated", "client_token", "updated_at"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     client_token: Mapped[str] = mapped_column(String(64), index=True)
@@ -39,6 +41,7 @@ class Dialogue(Base):
 
 class Message(Base):
     __tablename__ = "messages"
+    __table_args__ = (Index("ix_messages_dialogue_created", "dialogue_id", "created_at"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     dialogue_id: Mapped[str] = mapped_column(ForeignKey("dialogues.id", ondelete="CASCADE"), index=True)
@@ -58,6 +61,7 @@ class Message(Base):
 
 class LlmRequest(Base):
     __tablename__ = "llm_requests"
+    __table_args__ = (Index("ix_llm_requests_created", "created_at"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     request_id: Mapped[str] = mapped_column(String(64))

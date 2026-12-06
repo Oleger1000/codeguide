@@ -66,6 +66,7 @@ Frontend использует:
 - `POST /api/v1/dialogues/{id}/messages` (SSE)
 - `GET /api/v1/dialogues`
 - `GET /api/v1/dialogues/{id}`
+- `GET /api/v1/dialogues/{id}/export` (Markdown)
 - `POST /api/v1/messages/{id}/feedback`
 - `POST /api/v1/dialogues/{id}/quiz`
 - `GET /api/v1/glossary/{term}`

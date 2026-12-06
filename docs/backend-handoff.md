@@ -187,7 +187,7 @@ data: {"tokens_in":1200,"tokens_out":340,"latency_ms":2100}
 - `done` закрывает поток;
 - при ошибке отправьте `event: error` с `{"code":"...","message":"...","retryable":true}` и закройте поток;
 - если клиент отключился, прекратите генерацию и не пишите тело кода в логи;
-- сохраняйте сообщение в PostgreSQL после `done`, чтобы не хранить неполный ответ.
+- сохраняйте сообщение в SQLite после `done`, чтобы не хранить неполный ответ.
 
 Ошибки: `404`, если диалог не найден; `422`, если сообщение пустое или длиннее 4000 символов; `429` при превышении лимита 30 запросов в минуту.
 
@@ -326,40 +326,39 @@ Mock-режим нужен для тестов, демо и разработки
 
 ```text
 APP_ENV=demo
-POSTGRES_HOST=postgres
-POSTGRES_PORT=5432
-POSTGRES_DB=codeguide
-POSTGRES_USER=codeguide
-POSTGRES_PASSWORD=change-me
+# DATABASE_URL можно не задавать: по умолчанию backend/codeguide.db
 FRONTEND_ORIGIN=http://localhost:5173
 API_PORT=8000
 LLM_TIMEOUT_SECONDS=60
 RATE_LIMIT_PER_MINUTE=30
 ```
 
-Целевой запуск после первого спринта:
+Запуск одной командой:
 
 ```bash
 cp .env.example .env
-docker compose up --build
+./start.sh
 ```
 
-API: `http://localhost:8000`, Swagger: `http://localhost:8000/docs`.
+API: `http://localhost:8000`, Swagger: `http://localhost:8000/docs`, frontend: `http://localhost:5173`. На Windows используется `start.bat`.
 
-Целевой запуск без Docker:
+Запуск только backend:
 
 ```bash
 cd backend
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
+SQLite не требует установки, Docker и отдельного пользователя БД. Файл `backend/codeguide.db` создаётся автоматически, данные сохраняются между перезапусками. Включены WAL, `foreign_keys=ON` и индексы под историю и сообщения.
+
 ## Критерии приёмки
 
-- `docker compose up --build` поднимает API и PostgreSQL без ручных шагов.
-- `GET /api/v1/health` отвечает `200`.
+- `./start.sh` поднимает API и создаёт `backend/codeguide.db` без Docker и отдельного сервера БД.
+- История диалогов сохраняется после перезапуска API.
+- `GET /api/v1/health` отвечает `200` и показывает статус базы.
 - Swagger открывается на `/docs`, схема OpenAPI соответствует примерам выше.
 - `POST /api/v1/snippets` принимает код, определяет язык и возвращает блоки.
 - `POST /api/v1/dialogues` создаёт диалог и возвращает `id`.

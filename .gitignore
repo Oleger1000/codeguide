@@ -45,3 +45,5 @@ logs/
 # Local databases
 *.sqlite3
 *.db
+*.db-wal
+*.db-shm

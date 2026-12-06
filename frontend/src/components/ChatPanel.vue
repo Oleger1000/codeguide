@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
-import { getGlossary, type GlossaryEntry } from '@/api/client'
+import { fetchDialogueMarkdown, getGlossary, type GlossaryEntry } from '@/api/client'
 import type { ChatMessage, QuizItem } from '@/types/chat'
 
 const props = defineProps<{
@@ -11,6 +11,7 @@ const props = defineProps<{
   sending: boolean
   isDemo: boolean
   error: string | null
+  dialogueId?: string | null
 }>()
 
 const emit = defineEmits<{
@@ -117,17 +118,31 @@ async function copyMessage(message: ChatMessage) {
   }
 }
 
-function exportChat() {
-  const text = props.messages
-    .map((message) => `${message.role === 'user' ? 'Вы' : 'КодГид'}: ${message.content}`)
-    .join('\n\n')
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+function downloadMarkdown(content: string, filename: string) {
+  const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `${props.title}.txt`
+  link.download = filename
   link.click()
   URL.revokeObjectURL(url)
+}
+
+async function exportChat() {
+  const safeTitle = props.title.replace(/[\\/:*?"<>|]/g, '-')
+  const id = props.dialogueId
+  if (id) {
+    try {
+      downloadMarkdown(await fetchDialogueMarkdown(id), `${safeTitle}.md`)
+      return
+    } catch {
+      // Сервер недоступен: соберём Markdown на клиенте, чтобы демо работало офлайн.
+    }
+  }
+  const body = props.messages
+    .map((message) => `**${message.role === 'user' ? 'Вы' : 'КодГид'}:**\n\n${message.content}`)
+    .join('\n\n')
+  downloadMarkdown(`# ${props.title}\n\n${body}\n`, `${safeTitle}.md`)
 }
 
 function answerKey(messageId: string, quizId: string) {

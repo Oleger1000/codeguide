@@ -24,8 +24,8 @@
 | Модель | свой LLM-шлюз: GigaChat и OpenRouter, mock-режим для тестов и демо |
 | RAG | Qdrant, `intfloat/multilingual-e5-small` |
 | Анализ кода | tree-sitter |
-| Хранилище | SQLite в MVP, PostgreSQL позже |
-| Инфраструктура | Docker Compose, pytest, Ruff, mypy, ESLint, GitHub Actions |
+| Хранилище | SQLite: один файл `backend/codeguide.db`, без отдельного сервера |
+| Инфраструктура | pytest, Ruff, mypy, ESLint, GitHub Actions |
 
 Redis не используем: на учебную нагрузку хватает кэша в памяти процесса. Подробнее в [docs/stack.md](docs/stack.md).
 
@@ -73,6 +73,8 @@ Linux и macOS:
 ```
 
 Откроются API на `http://localhost:8000` (Swagger: `http://localhost:8000/docs`) и интерфейс на `http://localhost:5173`. Для mock-режима ключи не нужны, база SQLite создаётся автоматически в `backend/codeguide.db`.
+
+База постоянная: фрагменты, диалоги, сообщения, оценки, квизы и журнал вызовов сохраняются между перезапусками. Включены WAL, внешние ключи и индексы, поэтому чтение истории не блокирует запись ответа. Чтобы начать с чистой базы, остановите сервер и удалите `backend/codeguide.db` (и соседние `codeguide.db-wal`, `codeguide.db-shm`).
 
 ### По отдельности
 
